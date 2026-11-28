@@ -1,4 +1,4 @@
-// UXTapFix v2.5
+// UXTapFix v2.6
 // Middle-click (button 2) a Dock icon to quit that app.
 // Also turns a three-finger trackpad tap/click into a middle click, so the
 // same gesture closes a browser tab outside the Dock, closes the window under
@@ -16,7 +16,7 @@ import MultitouchSupport
 import ServiceManagement
 setlinebuf(stdout)
 
-let appVersion = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "2.5"
+let appVersion = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "2.6"
 let supportDirectory = FileManager.default.homeDirectoryForCurrentUser
     .appendingPathComponent("Library/Application Support/UXTapFix", isDirectory: true)
 let statusFileURL = supportDirectory.appendingPathComponent("status.json")

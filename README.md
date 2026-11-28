@@ -7,7 +7,7 @@ Improve missing UX on your MacBook. This was never finished feature and always o
 </p>
 
 
-## Featured
+## Features
 
 This is what you can do with a 3-finger tap or a middle click:
 
@@ -18,8 +18,6 @@ This is what you can do with a 3-finger tap or a middle click:
 - Quit an app from the Dock
 - Force quit an app from the Dock
 - Paste text in Terminal
-
-Calendar deletion takes effect immediately. macOS still asks before removing a recurring event.
 
 ## Install
 

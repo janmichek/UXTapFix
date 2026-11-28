@@ -3,13 +3,7 @@
 Improve missing UX on your MacBook. This was never finished feature and always overlooked. A three-finger trackpad tap that closes tabs, opens links, quits Dock apps, closes windows in Mission Control, and deletes Calendar events.
 
 <p align="center">
-  <video src="https://github.com/user-attachments/assets/9193e82a-51f6-480f-88b0-912601a0efce" width="720" controls muted playsinline alt="UXTapFix demo: a three-finger tap closes tabs, closes Mission Control windows, deletes Calendar events, quits Dock apps, and pastes in Terminal"></video>
-</p>
-
-<p align="center">
-  <img src="assets/previews/three-finger-tap.gif" width="254" alt="A three-finger tap and a middle click light up as the same action">
-  <img src="assets/previews/quit-dock-app.gif" width="254" alt="A three-finger tap on a Dock icon quits the app">
-  <img src="assets/previews/multi-action.gif" width="254" alt="One click quits, three clicks force quit">
+  <video src="https://github.com/user-attachments/assets/79cfb2b0-7eb3-4b65-a35d-d8ddbbaa2d37" width="720" controls muted playsinline alt="UXTapFix demo: a three-finger tap closes tabs, closes Mission Control windows, deletes Calendar events, quits Dock apps, and pastes in Terminal"></video>
 </p>
 
 

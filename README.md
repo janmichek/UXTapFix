@@ -13,8 +13,8 @@ This is what you can do with a 3-finger tap or a middle click:
 
 - Close tabs
 - Open links in a new tab
-- Close the window under the pointer in Mission Control
-- Delete the Calendar event under the pointer
+- Close the window in Mission Control
+- Delete the Calendar event
 - Quit an app from the Dock
 - Force quit an app from the Dock
 - Paste text in Terminal

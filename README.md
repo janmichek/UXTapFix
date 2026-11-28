@@ -28,7 +28,7 @@ Calendar deletion takes effect immediately. macOS still asks before removing a r
 
 Download the installer from latest [release](https://github.com/janmichek/UXTapFix/releases/). Continue with helpful installer setup.
 
-Setup installs a small background service in your user folder and helps you grant the permissions macOS requires. No admin password, and it never phones home. Requires **macOS 13** or later.
+Setup installs a small background service in your user folder and helps you grant the permissions macOS requires. Requires **macOS 13** or later.
 
 **Possible conflicts:** if macOS opens Look Up on a three-finger tap, set **System Settings → Trackpad → Point & Click → Look up & data detectors** to *Force Click with one finger*.
 

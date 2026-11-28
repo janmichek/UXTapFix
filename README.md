@@ -6,10 +6,6 @@ Improve missing UX on your MacBook. This was never finished feature and always o
   <video src="https://github.com/user-attachments/assets/62467f55-40fb-4930-80f8-d18f23e503db" width="720" controls muted playsinline alt="UXTapFix demo: a three-finger tap closes tabs, closes Mission Control windows, deletes Calendar events, quits Dock apps, and pastes in Terminal"></video>
 </p>
 
-<p align="center">
-  <a href="https://github.com/janmichek/UXTapFix/raw/main/assets/previews/demo.mp4">Download the MP4 version</a>
-</p>
-
 
 ## Featured
 

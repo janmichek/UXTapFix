@@ -6,7 +6,7 @@ import SwiftUI
 // MARK: - Welcome hero
 
 struct WelcomeHero: View {
-    private let subtitle = "Close tabs, open links, quit Dock apps, close Mission Control windows, and delete Calendar events with a three-finger tap."
+    private let subtitle = "Enhance 3 fingers tap and middle click controls with a new functions."
 
     var body: some View {
         HStack(spacing: 14) {
@@ -88,10 +88,6 @@ struct DemoVideoCard: View {
                     .font(SetupFont.headline)
 
                 Spacer(minLength: 0)
-
-                Text("25 sec")
-                    .font(SetupFont.secondary)
-                    .foregroundStyle(.secondary)
 
                 Button {
                     FullscreenVideoWindowController.shared.present(player: controller.player)

@@ -3,7 +3,7 @@ import SwiftUI
 // MARK: - Design tokens
 
 enum SetupStyle {
-    static let windowWidth: CGFloat = 840
+    static let windowWidth: CGFloat = 660
     static let windowHeight: CGFloat = 640
     static let contentPadding: CGFloat = 26
     static let sectionSpacing: CGFloat = 22

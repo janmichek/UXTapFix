@@ -10,6 +10,7 @@ struct UXTapFixSetupApp: App {
         WindowGroup {
             SetupRootView()
         }
+        .defaultSize(width: SetupStyle.windowWidth, height: SetupStyle.windowHeight)
         .windowResizability(.contentMinSize)
         .commands {
             CommandGroup(replacing: .newItem) {}
@@ -33,6 +34,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
                 window.standardWindowButton(.zoomButton)?.isHidden = false
                 window.standardWindowButton(.zoomButton)?.isEnabled = true
                 window.collectionBehavior.insert(.fullScreenPrimary)
+                window.setContentSize(
+                    NSSize(width: SetupStyle.windowWidth, height: SetupStyle.windowHeight)
+                )
                 window.center()
             }
         }

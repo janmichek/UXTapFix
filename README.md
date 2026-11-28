@@ -11,7 +11,9 @@ Improve missing UX on your MacBook. This was never finished feature and always o
 </p>
 
 
-## Gestures
+## Featured
+
+This is what you can do with a 3-finger tap or a middle click:
 
 - Close tabs and open links in a new tab with a 3-finger tap / middle click.
 - Close the window under the pointer in Mission Control or App Exposé with a 3-finger tap / middle click.

@@ -34,4 +34,4 @@ Setup installs a small background service in your user folder and helps you gran
 
 ## Permissions
 
-**Accessibility** is required. It lets UXTapFix see the Dock icon, Mission Control window, or Calendar event under the pointer, and create the event tap. macOS requires you to flip the switch yourself. After you do, Setup restarts the service; the daemon also retries the tap on its own.
+**Accessibility** is required so UXTapFix can see the Dock icon, Mission Control window, or Calendar event under the pointer. Enable it in System Settings; Setup restarts the service automatically.

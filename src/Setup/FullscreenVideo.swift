@@ -1,37 +1,28 @@
 import AppKit
-import AVFoundation
-import AVKit
+import WebKit
 
-/// Presents the Setup demo in a native fullscreen window. The inline player and
-/// the fullscreen player share the same `AVPlayer`, so playback position and
-/// looping continue across the transition.
+/// Presents the Setup demo in a native fullscreen window. The inline view and
+/// the fullscreen window share the same `WKWebView`, so playback continues
+/// without restarting.
 final class FullscreenVideoWindowController: NSObject, NSWindowDelegate {
     static let shared = FullscreenVideoWindowController()
 
     private var window: NSWindow?
-    private var playerView: AVPlayerView?
-    private weak var player: AVPlayer?
+    private weak var controller: DemoVideoController?
     private var wasPlaying = false
-    private var wasMuted = true
     private var isClosing = false
     private var hasEnteredFullScreen = false
 
-    func present(player: AVPlayer) {
+    func present(controller: DemoVideoController, wasPlaying: Bool) {
         if let window {
             window.makeKeyAndOrderFront(nil)
             return
         }
 
-        self.player = player
-        wasPlaying = player.rate != 0
-        wasMuted = player.isMuted
+        guard let webView = controller.webView else { return }
 
-        let view = AVPlayerView()
-        view.player = player
-        view.controlsStyle = .inline
-        view.videoGravity = .resizeAspect
-        view.showsFullScreenToggleButton = false
-        view.translatesAutoresizingMaskIntoConstraints = false
+        self.controller = controller
+        self.wasPlaying = wasPlaying
 
         let screen = NSApp.keyWindow?.screen ?? NSScreen.main
         let frame = screen?.visibleFrame ?? NSRect(x: 0, y: 0, width: 1280, height: 720)
@@ -52,17 +43,14 @@ final class FullscreenVideoWindowController: NSObject, NSWindowDelegate {
         let container = NSView(frame: frame)
         container.wantsLayer = true
         container.layer?.backgroundColor = NSColor.black.cgColor
-        container.addSubview(view)
-        NSLayoutConstraint.activate([
-            view.leadingAnchor.constraint(equalTo: container.leadingAnchor),
-            view.trailingAnchor.constraint(equalTo: container.trailingAnchor),
-            view.topAnchor.constraint(equalTo: container.topAnchor),
-            view.bottomAnchor.constraint(equalTo: container.bottomAnchor)
-        ])
+
+        webView.removeFromSuperview()
+        webView.frame = container.bounds
+        webView.autoresizingMask = [.width, .height]
+        container.addSubview(webView)
         window.contentView = container
 
         self.window = window
-        playerView = view
         isClosing = false
         hasEnteredFullScreen = false
 
@@ -74,7 +62,7 @@ final class FullscreenVideoWindowController: NSObject, NSWindowDelegate {
             guard let self, let window, self.window === window else { return }
             window.toggleFullScreen(nil)
         }
-        player.play()
+        controller.play()
     }
 
     func windowWillClose(_ notification: Notification) {
@@ -97,17 +85,16 @@ final class FullscreenVideoWindowController: NSObject, NSWindowDelegate {
         guard !isClosing else { return }
         isClosing = true
 
-        if let player {
-            player.isMuted = wasMuted
+        if let controller {
+            controller.restoreToHome()
             if wasPlaying {
-                player.play()
+                controller.play()
             } else {
-                player.pause()
+                controller.pause()
             }
         }
 
         window = nil
-        playerView = nil
-        player = nil
+        controller = nil
     }
 }

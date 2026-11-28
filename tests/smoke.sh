@@ -40,9 +40,11 @@ done
 otool -L "$OUT/UXTapFix.app/Contents/MacOS/UXTapFix" | grep -q 'MultitouchSupport.*weak'
 plutil -extract CFBundleShortVersionString raw "$OUT/UXTapFix.app/Contents/Info.plist" >/dev/null
 plutil -extract CFBundleShortVersionString raw "$OUT/UXTapFix Setup.app/Contents/Info.plist" >/dev/null
-cmp -s "$OUT/UXTapFix Setup.app/Contents/Resources/demo.mp4" "$ROOT/assets/previews/demo.mp4" || {
-    echo "The Setup app is missing the demo video." >&2
-    exit 1
-}
+for asset in demo.webm demo.html; do
+    cmp -s "$OUT/UXTapFix Setup.app/Contents/Resources/$asset" "$ROOT/assets/previews/$asset" || {
+        echo "The Setup app is missing the demo video." >&2
+        exit 1
+    }
+done
 
 echo "Smoke tests passed."

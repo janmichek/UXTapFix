@@ -59,7 +59,8 @@ rm -rf "$SETUP_APP"
 mkdir -p "$SETUP_APP/Contents/MacOS" "$SETUP_APP/Contents/Resources"
 cp "$ROOT/bundle/Setup-Info.plist" "$SETUP_APP/Contents/Info.plist"
 cp "$BUILD/AppIcon.icns" "$SETUP_APP/Contents/Resources/AppIcon.icns"
-cp "$ROOT/assets/previews/demo.mp4" "$SETUP_APP/Contents/Resources/demo.mp4"
+cp "$ROOT/assets/previews/demo.webm" "$SETUP_APP/Contents/Resources/demo.webm"
+cp "$ROOT/assets/previews/demo.html" "$SETUP_APP/Contents/Resources/demo.html"
 plutil -lint "$SETUP_APP/Contents/Info.plist" >/dev/null
 
 # Embed the daemon and the CLI helpers inside the Setup app so it is
@@ -81,8 +82,7 @@ for target in "${TARGETS[@]}"; do
     -framework AppKit \
     -framework SwiftUI \
     -framework Combine \
-    -framework AVKit \
-    -framework AVFoundation
+    -framework WebKit
   SETUP_SLICES+=("$slice")
 done
 lipo -create "${SETUP_SLICES[@]}" -output "$SETUP_APP/Contents/MacOS/UXTapFixSetup"

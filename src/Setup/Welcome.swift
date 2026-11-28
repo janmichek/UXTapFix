@@ -1,7 +1,7 @@
-import AVFoundation
-import AVKit
+import AppKit
 import Combine
 import SwiftUI
+import WebKit
 
 // MARK: - Welcome hero
 
@@ -47,30 +47,101 @@ struct WelcomeHero: View {
 
 // MARK: - Demo video
 
-/// Owns the looping player so view updates do not restart playback.
-final class DemoVideoController: ObservableObject {
-    let player = AVQueuePlayer()
+/// Owns the looping demo player so view updates do not restart playback.
+final class DemoVideoController: NSObject, ObservableObject, WKNavigationDelegate {
     let hasVideo: Bool
-    private var looper: AVPlayerLooper?
+    let webView: WKWebView?
+    private weak var homeView: NSView?
+    private var wantsPlayback = false
 
-    init() {
-        if let url = Bundle.main.url(forResource: "demo", withExtension: "mp4") {
-            looper = AVPlayerLooper(player: player, templateItem: AVPlayerItem(url: url))
-            hasVideo = true
-        } else {
+    override init() {
+        guard
+            Bundle.main.url(forResource: "demo", withExtension: "webm") != nil,
+            let htmlURL = Bundle.main.url(forResource: "demo", withExtension: "html")
+        else {
             hasVideo = false
+            webView = nil
+            super.init()
+            return
         }
-        player.isMuted = true
+
+        let configuration = WKWebViewConfiguration()
+        configuration.mediaTypesRequiringUserActionForPlayback = []
+        let webView = WKWebView(frame: .zero, configuration: configuration)
+        webView.allowsMagnification = false
+        webView.allowsLinkPreview = false
+        webView.underPageBackgroundColor = .black
+
+        self.webView = webView
+        hasVideo = true
+        super.init()
+
+        webView.navigationDelegate = self
+        webView.loadFileURL(htmlURL, allowingReadAccessTo: htmlURL.deletingLastPathComponent())
+    }
+
+    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+        if wantsPlayback {
+            play()
+        } else {
+            pause()
+        }
+    }
+
+    func attach(to container: NSView) {
+        homeView = container
+        guard let webView else { return }
+        webView.removeFromSuperview()
+        webView.frame = container.bounds
+        webView.autoresizingMask = [.width, .height]
+        container.addSubview(webView)
+    }
+
+    func restoreToHome() {
+        guard let webView, let homeView else { return }
+        webView.removeFromSuperview()
+        webView.frame = homeView.bounds
+        webView.autoresizingMask = [.width, .height]
+        homeView.addSubview(webView)
+    }
+
+    func enterFullscreen() {
+        guard hasVideo, let webView else { return }
+        webView.evaluateJavaScript("demoVideo.paused") { [weak self] result, _ in
+            guard let self else { return }
+            let wasPlaying = !((result as? Bool) ?? false)
+            DispatchQueue.main.async {
+                FullscreenVideoWindowController.shared.present(
+                    controller: self,
+                    wasPlaying: wasPlaying
+                )
+            }
+        }
     }
 
     func play() {
-        guard hasVideo else { return }
-        player.play()
+        wantsPlayback = true
+        webView?.evaluateJavaScript("demoPlay()")
     }
 
     func pause() {
-        player.pause()
+        wantsPlayback = false
+        webView?.evaluateJavaScript("demoPause()")
     }
+}
+
+private struct DemoVideoView: NSViewRepresentable {
+    let controller: DemoVideoController
+
+    func makeNSView(context: Context) -> NSView {
+        let container = NSView()
+        container.wantsLayer = true
+        container.layer?.backgroundColor = NSColor.black.cgColor
+        controller.attach(to: container)
+        return container
+    }
+
+    func updateNSView(_ nsView: NSView, context: Context) {}
 }
 
 struct DemoVideoCard: View {
@@ -90,7 +161,7 @@ struct DemoVideoCard: View {
                 Spacer(minLength: 0)
 
                 Button {
-                    FullscreenVideoWindowController.shared.present(player: controller.player)
+                    controller.enterFullscreen()
                 } label: {
                     Label("Fullscreen", systemImage: "arrow.up.left.and.arrow.down.right")
                         .font(SetupFont.secondary)
@@ -102,7 +173,7 @@ struct DemoVideoCard: View {
             }
 
             if controller.hasVideo {
-                VideoPlayer(player: controller.player)
+                DemoVideoView(controller: controller)
                     .frame(width: 560, height: 315)
                     .background(Color.black)
                     .clipShape(
@@ -136,7 +207,9 @@ struct DemoVideoCard: View {
                 .strokeBorder(SetupColors.border, lineWidth: 1)
         )
         .onAppear {
-            if !reduceMotion {
+            if reduceMotion {
+                controller.pause()
+            } else {
                 controller.play()
             }
         }

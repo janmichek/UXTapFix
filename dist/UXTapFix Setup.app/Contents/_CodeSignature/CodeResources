@@ -36,9 +36,13 @@
 		<data>
 		IYSeN1SDOIdHmTjaE4WkgdR/Pcc=
 		</data>
-		<key>Resources/demo.mp4</key>
+		<key>Resources/demo.html</key>
 		<data>
-		jCIAiK1qgWOoRv3sgtGK6l6chu0=
+		E3oB/G+oYQydcb6EvV2LkIRmo6A=
+		</data>
+		<key>Resources/demo.webm</key>
+		<data>
+		bnd8GiELH+2FPR9K/CseJxIzhi8=
 		</data>
 		<key>Resources/scripts/README.txt</key>
 		<data>
@@ -119,11 +123,18 @@
 			hmk4vm27A66/NN/j9djghNLgVASqNFl78XFxcnZkkLs=
 			</data>
 		</dict>
-		<key>Resources/demo.mp4</key>
+		<key>Resources/demo.html</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			ppPdkSJWzvOU4+KMG+qiqIWGx1BYjSg15CGBmuUMAvU=
+			jElss6gHWDcyUP4YzIEjF0NvztrdOg14Zt/9HauffcA=
+			</data>
+		</dict>
+		<key>Resources/demo.webm</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			AzW9kLIFm9wDnQ+WMydOue9KvYsZmGMKvbPNpZkhV5A=
 			</data>
 		</dict>
 		<key>Resources/scripts/README.txt</key>

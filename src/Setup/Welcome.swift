@@ -92,6 +92,17 @@ struct DemoVideoCard: View {
                 Text("25 sec")
                     .font(SetupFont.secondary)
                     .foregroundStyle(.secondary)
+
+                Button {
+                    FullscreenVideoWindowController.shared.present(player: controller.player)
+                } label: {
+                    Label("Fullscreen", systemImage: "arrow.up.left.and.arrow.down.right")
+                        .font(SetupFont.secondary)
+                }
+                .buttonStyle(.borderless)
+                .disabled(!controller.hasVideo)
+                .help("Play the demo fullscreen")
+                .accessibilityLabel("Play the demo fullscreen")
             }
 
             if controller.hasVideo {

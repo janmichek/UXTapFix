@@ -36,6 +36,10 @@
 		<data>
 		kgPbU7VoA1gA8zz2fxNLGFb/xnk=
 		</data>
+		<key>Resources/demo.mp4</key>
+		<data>
+		jCIAiK1qgWOoRv3sgtGK6l6chu0=
+		</data>
 		<key>Resources/scripts/README.txt</key>
 		<data>
 		BRukY5ZWmTBVenfLrCvo436zdM4=
@@ -113,6 +117,13 @@
 			<key>hash2</key>
 			<data>
 			GyXgAmcFgHBZJQ5zcoRodkozcz9iGVa02SrS1vU7Pj0=
+			</data>
+		</dict>
+		<key>Resources/demo.mp4</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			ppPdkSJWzvOU4+KMG+qiqIWGx1BYjSg15CGBmuUMAvU=
 			</data>
 		</dict>
 		<key>Resources/scripts/README.txt</key>

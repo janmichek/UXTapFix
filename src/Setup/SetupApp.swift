@@ -199,11 +199,7 @@ struct WelcomeView: View {
 
                     WelcomeHero()
 
-                    HStack(alignment: .top, spacing: SetupStyle.itemSpacing) {
-                        ForEach(FeaturePreviewKind.allCases) { kind in
-                            FeaturePreviewCard(kind: kind)
-                        }
-                    }
+                    DemoVideoCard()
 
                     Text("Setup installs a small background service and helps you grant the permissions macOS requires. Requires macOS 13+.")
                         .font(SetupFont.body)

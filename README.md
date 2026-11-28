@@ -32,8 +32,6 @@ Setup installs a small background service in your user folder and helps you gran
 
 **Possible conflicts:** if macOS opens Look Up on a three-finger tap, set **System Settings → Trackpad → Point & Click → Look up & data detectors** to *Force Click with one finger*.
 
-The trackpad gesture uses Apple's private `MultitouchSupport.framework` (weak-linked, not App Store compatible). A real middle-click mouse still quits Dock apps if that framework is missing.
-
 ## Permissions
 
 **Accessibility** is required. It lets UXTapFix see the Dock icon, Mission Control window, or Calendar event under the pointer, and create the event tap. macOS requires you to flip the switch yourself. After you do, Setup restarts the service; the daemon also retries the tap on its own.

@@ -281,43 +281,49 @@ struct InstallView: View {
             .scrollIndicators(.hidden)
 
             SetupFooter {
-                Button {
-                    model.goBack()
-                } label: {
-                    ActionLabel(title: "Back", systemName: "chevron.left")
-                }
-                .buttonStyle(SetupButtonStyle())
-                .disabled(model.busy)
-
-                Spacer()
-
                 if model.busy {
-                    HStack(spacing: 8) {
-                        ProgressView()
-                            .controlSize(.small)
-                        Text("Installing…")
-                            .font(SetupFont.body)
-                            .foregroundStyle(.secondary)
-                    }
-                } else if model.installed {
-                    Button {
-                        model.goNext()
-                    } label: {
-                        ActionLabel(title: "Next", systemName: "arrow.right", iconAfter: true)
+                    Spacer()
+
+                    Button {} label: {
+                        HStack(spacing: 8) {
+                            ProgressView()
+                                .controlSize(.small)
+                                .tint(.white)
+                            Text("Installing…")
+                        }
                     }
                     .buttonStyle(SetupButtonStyle(prominent: true))
-                    .keyboardShortcut(.defaultAction)
+                    .disabled(true)
                 } else {
                     Button {
-                        model.beginInstall()
+                        model.goBack()
                     } label: {
-                        ActionLabel(
-                            title: model.installFailed ? "Try Again" : "Install",
-                            systemName: "arrow.down.to.line"
-                        )
+                        ActionLabel(title: "Back", systemName: "chevron.left")
                     }
-                    .buttonStyle(SetupButtonStyle(prominent: true))
-                    .keyboardShortcut(.defaultAction)
+                    .buttonStyle(SetupButtonStyle())
+
+                    Spacer()
+
+                    if model.installed {
+                        Button {
+                            model.goNext()
+                        } label: {
+                            ActionLabel(title: "Next", systemName: "arrow.right", iconAfter: true)
+                        }
+                        .buttonStyle(SetupButtonStyle(prominent: true))
+                        .keyboardShortcut(.defaultAction)
+                    } else {
+                        Button {
+                            model.beginInstall()
+                        } label: {
+                            ActionLabel(
+                                title: model.installFailed ? "Try Again" : "Install",
+                                systemName: "arrow.down.to.line"
+                            )
+                        }
+                        .buttonStyle(SetupButtonStyle(prominent: true))
+                        .keyboardShortcut(.defaultAction)
+                    }
                 }
             }
         }
@@ -657,13 +663,13 @@ struct FinishView: View {
                             }
 
                             VStack(alignment: .leading, spacing: 10) {
-                                TipRow(symbol: "macwindow", text: "Close tabs with a 3-finger tap / middle click.")
-                                TipRow(symbol: "link", text: "Open links in a new tab with a 3-finger tap / middle click.")
-                                TipRow(symbol: "macwindow.on.rectangle", text: "Close the window under the pointer in Mission Control or App Exposé with a 3-finger tap / middle click.")
-                                TipRow(symbol: "calendar", text: "Delete the Calendar event under the pointer with a 3-finger tap / middle click.")
-                                TipRow(symbol: "square.grid.2x2", text: "Quit an app from the Dock with a 3-finger tap / middle click.")
-                                TipRow(symbol: "bolt.fill", text: "Force quit an app from the Dock with 3x 3-finger tap / middle click.")
-                                TipRow(symbol: "terminal", text: "Paste text in Terminal with a 3-finger tap.")
+                                TipRow(symbol: "macwindow", text: "Close tab")
+                                TipRow(symbol: "link", text: "Open links in a new tab")
+                                TipRow(symbol: "macwindow.on.rectangle", text: "Close the window in Mission Control")
+                                TipRow(symbol: "calendar", text: "Delete the Calendar event")
+                                TipRow(symbol: "square.grid.2x2", text: "Quit an app from the Dock")
+                                TipRow(symbol: "bolt.fill", text: "Force quit an app from the Dock")
+                                TipRow(symbol: "terminal", text: "Paste text in Terminal")
                             }
                         }
                     }

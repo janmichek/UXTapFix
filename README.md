@@ -6,9 +6,7 @@ And it was never equal to middle button mouse click which hosted more features. 
 
 Watch what can do:
 
-<p align="center">
-  <video src="https://github.com/user-attachments/assets/3ad60b0d-5251-4a6d-8e01-ab5589960d6b" width="720" controls muted playsinline alt="UXTapFix demo: a three-finger tap closes a tab, closes Mission Control windows, deletes Calendar events, quits Dock apps, and pastes in Terminal"></video>
-</p>
+https://github.com/user-attachments/assets/3ad60b0d-5251-4a6d-8e01-ab5589960d6b
 
 
 ## Features

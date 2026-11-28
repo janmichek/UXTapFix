@@ -15,12 +15,13 @@ Improve missing UX on your MacBook. This was never finished feature and always o
 
 This is what you can do with a 3-finger tap or a middle click:
 
-- Close tabs and open links in a new tab with a 3-finger tap / middle click.
+- Close tabs with a 3-finger tap / middle click.
+- Open links in a new tab with a 3-finger tap / middle click.
 - Close the window under the pointer in Mission Control or App Exposé with a 3-finger tap / middle click.
 - Delete the Calendar event under the pointer with a 3-finger tap / middle click.
-- Quit app from Dock with 3-finger tap / middle click.
-- Force quit app from Dock with 3x 3-finger tap / middle click.
-- Paste text in Terminal with 3-finger tap
+- Quit an app from the Dock with a 3-finger tap / middle click.
+- Force quit an app from the Dock with 3x 3-finger tap / middle click.
+- Paste text in Terminal with a 3-finger tap.
 
 Calendar deletion takes effect immediately. macOS still asks before removing a recurring event.
 

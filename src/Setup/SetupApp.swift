@@ -657,13 +657,13 @@ struct FinishView: View {
                             }
 
                             VStack(alignment: .leading, spacing: 10) {
-                                TipRow(symbol: "macwindow", text: "Tap a browser tab with three fingers to close it.")
-                                TipRow(symbol: "macwindow.on.rectangle", text: "Tap a window in Mission Control with three fingers to close it.")
-                                TipRow(symbol: "calendar", text: "Tap a Calendar event with three fingers to delete it.")
-                                TipRow(symbol: "link", text: "Tap a link with three fingers to open it in a new tab.")
-                                TipRow(symbol: "square.grid.2x2", text: "Tap a Dock icon with three fingers to quit the app.")
-                                TipRow(symbol: "bolt.fill", text: "Triple-click/tap to force quit immediately.")
-                                TipRow(symbol: "terminal", text: "Tap in Terminal with three fingers to paste the selection.")
+                                TipRow(symbol: "macwindow", text: "Close tabs with a 3-finger tap / middle click.")
+                                TipRow(symbol: "link", text: "Open links in a new tab with a 3-finger tap / middle click.")
+                                TipRow(symbol: "macwindow.on.rectangle", text: "Close the window under the pointer in Mission Control or App Exposé with a 3-finger tap / middle click.")
+                                TipRow(symbol: "calendar", text: "Delete the Calendar event under the pointer with a 3-finger tap / middle click.")
+                                TipRow(symbol: "square.grid.2x2", text: "Quit an app from the Dock with a 3-finger tap / middle click.")
+                                TipRow(symbol: "bolt.fill", text: "Force quit an app from the Dock with 3x 3-finger tap / middle click.")
+                                TipRow(symbol: "terminal", text: "Paste text in Terminal with a 3-finger tap.")
                             }
                         }
                     }

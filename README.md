@@ -1,10 +1,10 @@
 # UXTapFix
 
-Enhance 3 fingers tap and middle click controls with a new functions. A three-finger trackpad tap that closes tabs, opens links, quits Dock apps, and more. The 3 finger tap is a nice, concept but finished implementation that has been always overlooked. 
+Enhance 3-finger tap and middle-click controls with new functions. A three-finger trackpad tap that closes tabs, opens links, quits Dock apps, and more. The 3-finger tap is a nice concept but a finished implementation that has always been overlooked. 
+f
+And it was never equal to the middle-button mouse click, which hosted more features. In addition, this app will make those controls equal.
 
-And it was never equal to middle button mouse click which hosted more features. In addition, this app will make those controls equal.
-
-Watch what can do:
+Watch what it can do:
 
 https://github.com/user-attachments/assets/3ad60b0d-5251-4a6d-8e01-ab5589960d6b
 
@@ -23,11 +23,11 @@ This is what you can do with a 3-finger tap / a middle click:
 
 ## Install
 
-Download the installer from latest [release](https://github.com/janmichek/UXTapFix/releases/). Continue with helpful installer setup.
+Download the installer from the latest [release](https://github.com/janmichek/UXTapFix/releases/). Continue with helpful installer setup.
 
 Setup installs a small background service in your user folder and helps you grant the permissions macOS requires. Requires **macOS 13** or later.
 
-**Possible conflicts:** if macOS opens Look Up on a three-finger tap, set **System Settings → Trackpad → Point & Click → Look up & data detectors** to *Force Click with one finger*.
+**Possible conflicts:** If macOS opens Look Up on a three-finger tap, set **System Settings → Trackpad → Point & Click → Look up & data detectors** to *Force Click with one finger*.
 
 ## Permissions
 
